@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Check, Copy, Printer, ShieldCheck, X } from 'lucide-react'
+import { Check, Copy, MessageCircle, Printer, ShieldCheck, X } from 'lucide-react'
 import { ASHRAM, ROOMS } from '../data/ashram'
 import type { StayDraft } from './Hero'
 
@@ -15,7 +15,7 @@ interface FieldErrors {
   dates?: string
 }
 
-const STORAGE_KEY = 'fogla_ashram_stay_checklist'
+const STORAGE_KEY = 'fogla_ashram_booking_request'
 
 function formatDisplayDate(iso: string): string {
   if (!iso) return 'Not set'
@@ -45,6 +45,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
   const [notes, setNotes] = useState('')
   const [errors, setErrors] = useState<FieldErrors>({})
   const [savedSummary, setSavedSummary] = useState<string | null>(null)
+  const [whatsappUrl, setWhatsappUrl] = useState('')
   const [copied, setCopied] = useState(false)
 
   const nameRef = useRef<HTMLInputElement>(null)
@@ -59,6 +60,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
     setRoomId(initialDraft.roomId)
     setErrors({})
     setSavedSummary(null)
+    setWhatsappUrl('')
     setCopied(false)
 
     const prevOverflow = document.body.style.overflow
@@ -101,26 +103,28 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
     }
 
     const summaryLines = [
-      `${ASHRAM.name} — Stay Checklist`,
-      `Location: ${ASHRAM.addressShort}`,
-      `Inquiry Phone / WhatsApp: ${ASHRAM.phoneDisplay}`,
+      `${ASHRAM.name} — Booking Request`,
       `Primary Pilgrim: ${fullName.trim()}`,
       `Contact Number: ${phone.trim()}`,
-      `Dates: ${formatDisplayDate(checkIn)} to ${formatDisplayDate(checkOut)} (${nights} ${nights === 1 ? 'night' : 'nights'})`,
+      `Check-In: ${formatDisplayDate(checkIn)}`,
+      `Check-Out: ${formatDisplayDate(checkOut)} (${nights} ${nights === 1 ? 'night' : 'nights'})`,
       `Guests: ${guests}`,
-      `Preferred Room: ${selectedRoom.name} (${selectedRoom.cooling})`,
+      `Room Category: ${selectedRoom.name} (${selectedRoom.cooling})`,
       notes.trim() ? `Notes: ${notes.trim()}` : null,
       '',
-      'Reminder: Register in person at the ashram reception counter with original Govt. Photo ID and a personal brass padlock. No advance online payment required.',
-    ].filter(Boolean)
+      'Please confirm room availability. I understand registration is completed in person with original Govt. Photo ID and no advance online payment is required.',
+    ].filter((line): line is string => line !== null)
 
     const text = summaryLines.join('\n')
+    const url = `${ASHRAM.whatsappHref}?text=${encodeURIComponent(text)}`
     try {
       localStorage.setItem(STORAGE_KEY, text)
     } catch {
       // Ignore storage failures in private browsing.
     }
+    setWhatsappUrl(url)
     setSavedSummary(text)
+    window.open(url, '_blank', 'noopener,noreferrer')
   }
 
   const handleCopy = async () => {
@@ -149,17 +153,17 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
         <div className="bg-royal px-6 py-4.5 text-[#fefbf5] flex items-start justify-between gap-4">
           <div>
             <h2 id="inquiry-modal-title" className="font-display text-xl font-bold sm:text-2xl">
-              Pilgrim Stay Checklist
+              Book Your Stay
             </h2>
             <p className="mt-1 text-xs text-[#ecdcc8]">
-              {ASHRAM.name} · {ASHRAM.addressShort}
+              {ASHRAM.name} · WhatsApp: {ASHRAM.phoneDisplay}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#f5dfc1]/25 text-[#fefbf5] hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="Close stay checklist window"
+            aria-label="Close booking window"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -171,10 +175,13 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
               <div className="flex items-start gap-3 rounded-xl border border-[var(--trust-emerald-border)] bg-[var(--trust-emerald-bg)] p-4 text-sm text-[var(--trust-emerald)]">
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-[var(--ink-espresso)]">Checklist Saved on Your Device</p>
+                  <p className="font-semibold text-[var(--ink-espresso)]">
+                    Opening WhatsApp ({ASHRAM.phoneDisplay})
+                  </p>
                   <p className="mt-1 text-[var(--ink-secondary)]">
-                    No online booking fee has been charged. Present your original Government photo ID
-                    when registering at the Shri Fogla Ashram reception counter.
+                    Your booking request is ready to send on WhatsApp. If it did not open
+                    automatically, click &ldquo;Open WhatsApp&rdquo; below. No online advance payment
+                    has been charged.
                   </p>
                 </div>
               </div>
@@ -184,13 +191,22 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
               </pre>
 
               <div className="flex flex-wrap gap-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f6e4e] px-5 py-2.5 text-sm font-semibold text-white hover:brightness-110 transition-[filter] cursor-pointer"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Open WhatsApp
+                </a>
                 <button
                   type="button"
                   onClick={handleCopy}
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-saffron-cta px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
                 >
                   {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-                  {copied ? 'Copied' : 'Copy Summary'}
+                  {copied ? 'Copied' : 'Copy Message'}
                 </button>
                 <button
                   type="button"
@@ -198,7 +214,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-white px-5 py-2.5 text-sm font-semibold text-[var(--ink-espresso)] hover:bg-[var(--surface-sand)] cursor-pointer"
                 >
                   <Printer className="h-4 w-4 text-[var(--brand-saffron)]" aria-hidden="true" />
-                  Print Checklist
+                  Print
                 </button>
                 <button
                   type="button"
@@ -369,7 +385,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
                     : 'Choose valid check-in and check-out dates'}
                 </span>
                 <span className="font-semibold text-[var(--trust-emerald)]">
-                  Zero online payment
+                  Sends via WhatsApp · Zero online payment
                 </span>
               </div>
 
@@ -383,9 +399,10 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
                 </button>
                 <button
                   type="submit"
-                  className="rounded-lg bg-saffron-cta px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:brightness-105 active:brightness-95 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0f6e4e] px-6 py-2.5 text-sm font-semibold text-white shadow-sm hover:brightness-110 active:brightness-95 transition-[filter] cursor-pointer"
                 >
-                  Save Stay Checklist
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Book Now on WhatsApp
                 </button>
               </div>
             </form>

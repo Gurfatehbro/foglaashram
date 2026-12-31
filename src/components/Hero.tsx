@@ -59,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({ defaultDates, onQuickInquiry }) => {
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-saffron-cta px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_28px_-10px_rgba(0,0,0,0.55)] transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 cursor-pointer"
               >
                 <CalendarDays className="h-4.5 w-4.5" aria-hidden="true" />
-                Prepare Stay Checklist
+                Book Now
               </button>
               <a
                 href="#rooms"
@@ -172,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({ defaultDates, onQuickInquiry }) => {
               type="submit"
               className="h-11 rounded-lg bg-saffron-cta px-6 text-sm font-semibold text-white shadow-[0_8px_18px_-8px_rgba(184,61,0,0.65)] transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 cursor-pointer whitespace-nowrap"
             >
-              Plan Stay
+              Book Now
             </button>
           </div>
 

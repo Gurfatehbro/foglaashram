@@ -113,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
               onClick={onOpenInquiry}
               className="hidden sm:inline-flex items-center justify-center rounded-lg bg-saffron-cta px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_18px_-8px_rgba(184,61,0,0.65)] transition-[transform,box-shadow,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0 active:brightness-95 cursor-pointer whitespace-nowrap"
             >
-              Plan Your Stay
+              Book Now
             </button>
             <button
               type="button"
@@ -179,7 +179,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
                   }}
                   className="w-full rounded-lg bg-saffron-cta px-4 py-3 text-sm font-semibold text-white shadow-sm hover:brightness-105 active:brightness-95 transition-[filter,transform] cursor-pointer"
                 >
-                  Plan Your Stay
+                  Book Now
                 </button>
                 <a
                   href={ASHRAM.phoneHref}

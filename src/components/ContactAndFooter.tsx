@@ -128,11 +128,11 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
 
             <div className="rounded-2xl border border-[var(--border-warm)] bg-[var(--surface-white)] p-6 shadow-[var(--shadow-elevated)] sm:p-7">
               <h3 className="font-display text-2xl font-bold text-[var(--ink-espresso)]">
-                Prepare Your Stay Checklist
+                Book Your Stay
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                Save your preferred dates, guest count, and room category locally so you have a
-                clean printable summary ready for the reception counter.
+                Share your preferred dates, guest count, and room category to send your booking
+                request directly on WhatsApp ({ASHRAM.phoneDisplay}).
               </p>
 
               <ul className="mt-5 divide-y divide-[var(--border-warm)] border-y border-[var(--border-warm)]">
@@ -160,7 +160,7 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-saffron-cta px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_22px_-10px_rgba(184,61,0,0.65)] transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105 cursor-pointer"
               >
                 <CalendarDays className="h-4.5 w-4.5" aria-hidden="true" />
-                Open Stay Checklist Form
+                Book Now
               </button>
             </div>
           </div>
@@ -317,7 +317,7 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
           className="inline-flex items-center gap-2 rounded-full bg-saffron-cta px-5 py-2.5 text-sm font-semibold text-white shadow-[0_12px_24px_-8px_rgba(36,17,11,0.55)] transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105 cursor-pointer"
         >
           <CalendarDays className="h-4 w-4" aria-hidden="true" />
-          Plan Stay
+          Book Now
         </button>
       </div>
 
@@ -356,7 +356,7 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
               onClick={onOpenInquiry}
               className="h-10 rounded-lg bg-saffron-cta px-4 text-sm font-semibold text-white shadow-sm cursor-pointer whitespace-nowrap"
             >
-              Plan Stay
+              Book Now
             </button>
           </div>
         </div>

@@ -11,7 +11,7 @@ Responsive pilgrim stay and visitor guide website for **Shri Fogla Ashram** (Ram
 - Shri Krishna Satvik Bhojanalaya timings and Shravan Ras Lila details.
 - Nearby sacred temples and transit guide with category filtering.
 - Accessible FAQ accordion, OpenStreetMap location embed, and Google Maps link.
-- Offline-friendly **Pilgrim Stay Checklist** modal (saves locally on the visitor's device, printable/copyable) with clear fraud-prevention notice (counter registration only — no advance online payment).
+- **Book Now** modal that validates guest details and sends the booking request directly to WhatsApp (`+91 78693 90598`), with a clear fraud-prevention notice (no advance online payment).
 
 ## Local Development
 
