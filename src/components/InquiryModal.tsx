@@ -103,6 +103,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({ open, initialDraft, 
     const summaryLines = [
       `${ASHRAM.name} — Stay Checklist`,
       `Location: ${ASHRAM.addressShort}`,
+      `Inquiry Phone / WhatsApp: ${ASHRAM.phoneDisplay}`,
       `Primary Pilgrim: ${fullName.trim()}`,
       `Contact Number: ${phone.trim()}`,
       `Dates: ${formatDisplayDate(checkIn)} to ${formatDisplayDate(checkOut)} (${nights} ${nights === 1 ? 'night' : 'nights'})`,

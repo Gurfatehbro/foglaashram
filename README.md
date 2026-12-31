@@ -29,6 +29,6 @@ npm run preview
 
 ## Before Going Live
 
-1. **Phone / Desk Contact**: Update `landlineDisplay` / `landlineHref` in `src/data/ashram.ts` with the active verified ashram desk number.
+1. **Phone / Desk Contact**: Update `phoneDisplay`, `phoneHref`, and `whatsappHref` in `src/data/ashram.ts` (and `telephone` in `index.html`) if the active desk number changes.
 2. **SEO Domain**: Update the `canonical` / `og:url` domain in `index.html`, `public/robots.txt`, and `public/sitemap.xml` to your final production domain.
 3. **Room Photos**: Replace representative room layout WebP images in `public/images/` if you capture fresh on-site room photos.

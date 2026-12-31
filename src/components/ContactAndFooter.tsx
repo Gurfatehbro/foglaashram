@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { CalendarDays, Clock, ExternalLink, MapPin, Phone, ShieldCheck } from 'lucide-react'
+import { CalendarDays, Clock, ExternalLink, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import { ASHRAM, ROOMS } from '../data/ashram'
 import { BrandMark } from './BrandMark'
 
@@ -73,17 +73,24 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand-saffron)]" aria-hidden="true" />
                   <div>
                     <h3 className="font-sans text-sm font-bold text-[var(--ink-espresso)]">
-                      Published Vrindavan Landline Reference
+                      Call / WhatsApp for Inquiries
                     </h3>
                     <p className="mt-0.5 text-sm leading-relaxed text-[var(--ink-secondary)] tabular-nums">
                       <a
-                        href={ASHRAM.landlineHref}
+                        href={ASHRAM.phoneHref}
                         className="font-semibold text-[var(--ink-espresso)] underline underline-offset-2 hover:text-[var(--brand-saffron)]"
                       >
-                        {ASHRAM.landlineDisplay}
+                        {ASHRAM.phoneDisplay}
                       </a>{' '}
-                      — Verify current desk numbers via the official Google Maps listing or directly
-                      at the ashram counter.
+                      ·{' '}
+                      <a
+                        href={ASHRAM.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[var(--trust-emerald)] underline underline-offset-2 hover:text-[var(--ink-espresso)]"
+                      >
+                        WhatsApp Desk
+                      </a>
                     </p>
                   </div>
                 </div>
@@ -91,21 +98,30 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
+                  href={ASHRAM.phoneHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-saffron-cta px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_20px_-10px_rgba(184,61,0,0.65)] transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105 tabular-nums"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  Call {ASHRAM.phoneDisplay}
+                </a>
+                <a
+                  href={ASHRAM.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--trust-emerald-border)] bg-[var(--trust-emerald-bg)] px-5 py-3 text-sm font-semibold text-[var(--trust-emerald)] transition-colors hover:bg-[#d8f1e6]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WhatsApp
+                </a>
+                <a
                   href={ASHRAM.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-saffron-cta px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_20px_-10px_rgba(184,61,0,0.65)] transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-105"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink-espresso)] transition-colors hover:bg-[var(--surface-warm-tint)]"
                 >
-                  <MapPin className="h-4 w-4" aria-hidden="true" />
-                  Directions on Google Maps
+                  <MapPin className="h-4 w-4 text-[var(--brand-saffron)]" aria-hidden="true" />
+                  Google Maps
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-                <a
-                  href={ASHRAM.landlineHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-white px-5 py-3 text-sm font-semibold text-[var(--ink-espresso)] transition-colors hover:bg-[var(--surface-warm-tint)] tabular-nums"
-                >
-                  <Phone className="h-4 w-4 text-[var(--brand-saffron)]" aria-hidden="true" />
-                  Call {ASHRAM.landlineDisplay}
                 </a>
               </div>
             </div>
@@ -223,7 +239,26 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
               <address className="mt-4 space-y-2 text-sm not-italic text-[#e6d3bd]">
                 <p>{ASHRAM.addressFull}</p>
                 <p className="tabular-nums">Check-in {ASHRAM.checkIn} · Check-out {ASHRAM.checkOut}</p>
-                <p className="tabular-nums">Landline ref: {ASHRAM.landlineDisplay}</p>
+                <p className="tabular-nums">
+                  <a
+                    href={ASHRAM.phoneHref}
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#fde4a3] hover:text-white transition-colors"
+                  >
+                    <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                    {ASHRAM.phoneDisplay}
+                  </a>
+                </p>
+                <p>
+                  <a
+                    href={ASHRAM.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#86efac] hover:text-white transition-colors"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    WhatsApp Inquiry Desk
+                  </a>
+                </p>
                 <p>
                   <a
                     href={ASHRAM.mapsUrl}
@@ -242,7 +277,7 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
           <div className="mt-6 flex flex-col gap-2 text-xs text-[#cbb197] sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} {ASHRAM.name}, Vrindavan.</p>
             <p>
-              Confirm active desk phone &amp; current tariffs directly at reception. Room photos show
+              Confirm current tariffs &amp; room availability at reception. Room photos show
               representative layouts.
             </p>
           </div>
@@ -257,6 +292,14 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
             : 'translate-y-3 opacity-0 pointer-events-none'
         }`}
       >
+        <a
+          href={ASHRAM.phoneHref}
+          tabIndex={showFloatingCta ? 0 : -1}
+          className="inline-flex items-center gap-2 rounded-full border border-[#fde4a3]/30 bg-[#240a04]/92 px-4 py-2.5 text-sm font-semibold text-[#fefbf5] shadow-lg backdrop-blur-sm transition-colors hover:bg-[#4b1707] tabular-nums"
+        >
+          <Phone className="h-4 w-4 text-[#ebb02a]" aria-hidden="true" />
+          {ASHRAM.phoneDisplay}
+        </a>
         <a
           href={ASHRAM.mapsUrl}
           target="_blank"
@@ -292,6 +335,13 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({ onOpenInquir
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
+            <a
+              href={ASHRAM.phoneHref}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-white text-[var(--ink-espresso)]"
+              aria-label={`Call ${ASHRAM.phoneDisplay}`}
+            >
+              <Phone className="h-4.5 w-4.5 text-[var(--brand-saffron)]" aria-hidden="true" />
+            </a>
             <a
               href={ASHRAM.mapsUrl}
               target="_blank"

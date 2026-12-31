@@ -17,10 +17,9 @@ export const ASHRAM = {
   osmEmbedUrl:
     'https://www.openstreetmap.org/export/embed.html?bbox=77.6735%2C27.5685%2C77.6935%2C27.5795&layer=mapnik&marker=27.5742%2C77.6836',
   coordinatesLabel: '27.574° N, 77.683° E',
-  // Historical Vrindavan landline published across directories.
-  // Replace with the verified trust desk number before going live.
-  landlineDisplay: '(0565) 2540489',
-  landlineHref: 'tel:+915652540489',
+  phoneDisplay: '+91 78693 90598',
+  phoneHref: 'tel:+917869390598',
+  whatsappHref: 'https://wa.me/917869390598',
   cybercrimeUrl: 'https://www.cybercrime.gov.in',
   cyberHelpline: '1930',
 } as const

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { MapPin, Menu, Star, X, Clock } from 'lucide-react'
+import { MapPin, Menu, Phone, Star, X, Clock } from 'lucide-react'
 import { ASHRAM } from '../data/ashram'
 import { BrandMark } from './BrandMark'
 
@@ -57,6 +57,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
               <Clock className="h-3.5 w-3.5 text-[#ebb02a]" aria-hidden="true" />
               Desk {ASHRAM.deskHours.replace(' (All 7 Days)', '')}
             </span>
+            <a
+              href={ASHRAM.phoneHref}
+              className="inline-flex items-center gap-1.5 text-[#f7ecdb] hover:text-white transition-colors"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#ebb02a]" aria-hidden="true" />
+              <span>{ASHRAM.phoneDisplay}</span>
+            </a>
             <a
               href={ASHRAM.mapsUrl}
               target="_blank"
@@ -174,6 +181,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenInquiry }) => {
                 >
                   Plan Your Stay
                 </button>
+                <a
+                  href={ASHRAM.phoneHref}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-[var(--border-strong)] bg-white px-4 py-2.5 text-sm font-semibold text-[var(--ink-espresso)] hover:bg-[var(--surface-sand)] transition-colors tabular-nums"
+                >
+                  <Phone className="h-4 w-4 text-[var(--brand-saffron)]" aria-hidden="true" />
+                  Call {ASHRAM.phoneDisplay}
+                </a>
                 <a
                   href={ASHRAM.mapsUrl}
                   target="_blank"

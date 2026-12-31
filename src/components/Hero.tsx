@@ -113,7 +113,7 @@ export const Hero: React.FC<HeroProps> = ({ defaultDates, onQuickInquiry }) => {
                 name="checkIn"
                 value={checkIn}
                 onChange={(e) => setCheckIn(e.target.value)}
-                className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 text-sm font-medium text-[var(--ink-espresso)] tabular-nums transition-colors hover:border-[var(--brand-saffron)]"
+                className="block h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 text-sm font-medium text-[var(--ink-espresso)] tabular-nums transition-colors hover:border-[var(--brand-saffron)]"
               />
             </label>
 
@@ -127,7 +127,7 @@ export const Hero: React.FC<HeroProps> = ({ defaultDates, onQuickInquiry }) => {
                 value={checkOut}
                 min={checkIn}
                 onChange={(e) => setCheckOut(e.target.value)}
-                className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 text-sm font-medium text-[var(--ink-espresso)] tabular-nums transition-colors hover:border-[var(--brand-saffron)]"
+                className="block h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 text-sm font-medium text-[var(--ink-espresso)] tabular-nums transition-colors hover:border-[var(--brand-saffron)]"
               />
             </label>
 
@@ -139,7 +139,7 @@ export const Hero: React.FC<HeroProps> = ({ defaultDates, onQuickInquiry }) => {
                 name="guests"
                 value={guests}
                 onChange={(e) => setGuests(e.target.value)}
-                className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 text-sm font-medium text-[var(--ink-espresso)] transition-colors hover:border-[var(--brand-saffron)]"
+                className="block h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 text-sm font-medium text-[var(--ink-espresso)] transition-colors hover:border-[var(--brand-saffron)]"
               >
                 <option value="1">1 Guest</option>
                 <option value="2">2 Guests</option>
@@ -158,7 +158,7 @@ export const Hero: React.FC<HeroProps> = ({ defaultDates, onQuickInquiry }) => {
                 name="roomId"
                 value={roomId}
                 onChange={(e) => setRoomId(e.target.value)}
-                className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 text-sm font-medium text-[var(--ink-espresso)] transition-colors hover:border-[var(--brand-saffron)]"
+                className="block h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 text-sm font-medium text-[var(--ink-espresso)] transition-colors hover:border-[var(--brand-saffron)]"
               >
                 {ROOMS.map((room) => (
                   <option key={room.id} value={room.id}>
