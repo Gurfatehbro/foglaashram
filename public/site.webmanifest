@@ -1,0 +1,16 @@
+{
+  "name": "Shri Fogla Ashram, Vrindavan",
+  "short_name": "Fogla Ashram",
+  "description": "Pilgrim stay guide for Shri Fogla Ashram on Raman Reti Marg, Vrindavan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FEFBF5",
+  "theme_color": "#2D0D06",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

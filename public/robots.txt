@@ -1,0 +1,6 @@
+# Shri Fogla Ashram — robots.txt
+User-agent: *
+Allow: /
+
+# Uncomment and replace with your live domain once deployed:
+# Sitemap: https://your-domain.com/sitemap.xml
